@@ -6,7 +6,7 @@ src/reproduce.py — one-command reproduction of the skill's evidence.
 Runs the full demo flow and writes:
   execution/results/{demo.pdf, result.json, naive.json, report_skill.json,
                      report_naive.json, compare.json}
-  execution/run.log
+  execution/run_log.md
 
 Usage:
   python src/reproduce.py            # from the submission root
@@ -20,7 +20,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "execution", "results")
-LOG = os.path.join(ROOT, "execution", "run.log")
+# .md, not .log: the Skill-resource validator accepts text files with known text
+# extensions only (a bare .log is rejected as an unsupported resource type).
+LOG = os.path.join(ROOT, "execution", "run_log.md")
 
 def run(cmd: list, log) -> int:
     log.write(f"\n$ {' '.join(cmd)}\n")

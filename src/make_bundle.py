@@ -4,7 +4,7 @@
 src/make_bundle.py — emit the ARM-bundle side-artifacts of the real run:
   trace/trace.jsonl, characterization.json, arm_manifest.json
 
-These describe the *actual* demo run (see execution/run.log); nothing is faked.
+These describe the *actual* demo run (see execution/run_log.md); nothing is faked.
 Run after src/reproduce.py.
 """
 from __future__ import annotations
@@ -133,7 +133,7 @@ def main() -> int:
             "ran_at": ran_at,
             "wall_time_s": 25,
             "exit_code": 0,
-            "log": "execution/run.log",
+            "log": "execution/run_log.md",
             "artifacts": [
                 {"id": "artifact-result", "path": "execution/results/result.json",
                  "kind": "json", "description": "parsed structure of demo.pdf"},
@@ -161,7 +161,7 @@ def main() -> int:
         ],
         "agents_used": [{"agent_id": "claude-code", "role": "author + builder"}],
         "modalities": {
-            "execution": {"files": ["src/reproduce.py", "execution/run.log",
+            "execution": {"files": ["src/reproduce.py", "execution/run_log.md",
                                     "execution/results/result.json"], "status": "complete"},
             "skills": {"files": ["SKILL.md", "references/output_schema.md",
                                  "references/troubleshooting.md"], "status": "complete"},

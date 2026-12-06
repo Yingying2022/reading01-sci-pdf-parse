@@ -10,10 +10,10 @@
     "estimated_runtime_minutes": 0.2
   },
   "execution": {
-    "ran_at": "2026-12-06T09:49:35Z",
+    "ran_at": "2026-12-06T09:57:39Z",
     "wall_time_s": 25,
     "exit_code": 0,
-    "log": "execution/run.log",
+    "log": "execution/run_log.md",
     "artifacts": [
       {
         "id": "artifact-result",
@@ -83,7 +83,7 @@
     "execution": {
       "files": [
         "src/reproduce.py",
-        "execution/run.log",
+        "execution/run_log.md",
         "execution/results/result.json"
       ],
       "status": "complete"
