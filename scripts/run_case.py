@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from typing import Any, Dict, List, Optional
 
@@ -87,6 +88,27 @@ def load_task_text(case_path: str) -> Optional[str]:
     return None
 
 
+_QUESTION_RE = re.compile(r"[^\n?？]{4,200}[?？]")
+
+
+def first_question(text: Optional[str]) -> Optional[str]:
+    """Pull the first question out of a task description, if it poses one."""
+    if not text:
+        return None
+    m = _QUESTION_RE.search(text)
+    return m.group(0).strip() if m else None
+
+
+def case_question(case: Dict[str, Any], task: Optional[str]) -> Optional[str]:
+    for k in ("question", "query", "prompt", "ask", "task", "instruction"):
+        v = case.get(k)
+        if isinstance(v, str) and v.strip():
+            v = v.strip()
+            # a short string ending in ? is a question; otherwise keep it as-is
+            return v
+    return first_question(task)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Run sci-pdf-parse on a case bundle.")
     ap.add_argument("--case", default=DEFAULT_INPUT_CASE, help="path to case.json")
@@ -132,6 +154,20 @@ def main(argv: Optional[List[str]] = None) -> int:
             result.setdefault("case", {})["task_chars"] = len(task)
             # surface a short task echo for traceability (not an answer)
             result["case"]["task_head"] = task.strip().splitlines()[0][:200] if task.strip() else ""
+
+        # Answer any question the case poses, with page+bbox evidence — the
+        # challenge's "回答问题，也给出依据". Retrieval only: the caller writes
+        # the prose; this grounds it so nothing is invented.
+        q = case_question(case, task)
+        if q and result.get("document"):
+            try:
+                from locate import locate as _locate
+                ans = _locate(result, q, top=5)
+                ans["question"] = q
+                result["answers"] = ans
+            except Exception as exc:
+                result["answers"] = {"question": q, "answered": False,
+                                     "note": f"locate unavailable: {exc}"}
 
     out_dir = os.path.dirname(os.path.abspath(args.out))
     if out_dir and not os.path.isdir(out_dir):

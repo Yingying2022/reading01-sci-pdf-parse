@@ -463,6 +463,6 @@
     "engine": "PyMuPDF 1.27.2.3",
     "ocr_used": false,
     "ocr_dpi": 300,
-    "parse_seconds": 0.082
+    "parse_seconds": 0.084
   }
 }

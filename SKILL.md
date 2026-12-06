@@ -119,6 +119,11 @@ result = parse_pdf("paper.pdf", use_ocr=True, case_id="case-01")
   },
   "evidence": { "scanned_pages": [...], "headers_footers_removed": N,
                 "note": "Every element carries page + bbox tracing back to the source PDF." },
+  "answers": {                      // present only when the case poses a question
+    "question": "...", "answered": true,
+    "matches": [ { "score": 0.99, "page": 2, "kind": "table",
+                   "bbox": [54,95,558,166], "text": "...", "terms": ["gain"] } ]
+  },
   "uncertainties": ["..."],       // what could NOT be determined, stated as such
   "warnings": ["..."],            // e.g. "page 4: no text layer; needs_ocr"
   "provenance": { "parser": "...", "parser_version": "1.0.0", "engine": "PyMuPDF ..." }

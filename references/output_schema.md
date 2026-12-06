@@ -10,6 +10,7 @@ points, so any claim can be traced to the source page and region.
 | `case_id` | string\|null | echoed from the case bundle, else the file name |
 | `status` | `success`\|`partial`\|`failed` | honest run status (see below) |
 | `document` | object | the parsed document (see below) |
+| `answers` | object\|null | present when the case poses a question — the ranked evidence passages (page + bbox) for answering it; `null`/absent otherwise |
 | `evidence` | object | what the parser observed (scanned pages, headers removed, `garbage_ratio`) |
 | `uncertainties` | string[] | what could **not** be determined, stated as such |
 | `warnings` | string[] | non-fatal issues (missing OCR, table engine error, garbled font) |
