@@ -1,0 +1,34 @@
+{
+  "expected_sequence": [
+    "Column-Aware Extraction of Scientific Documents",
+    "A. Researcher and B. Author",
+    "Abstract",
+    "1. Introduction",
+    "two-column scientific articles",
+    "measure-",
+    "right column",
+    "2. Methods",
+    "2.1 Layout Model",
+    "vertical gutter",
+    "(1)",
+    "2.2 Table Construction",
+    "Table 1. Sample measurements",
+    "Detector",
+    "Alpha-1",
+    "3. Results",
+    "Figure 1. Simulated decay curve",
+    "Appendix A. Derivations",
+    "(2)",
+    "References",
+    "R. Smith et al."
+  ],
+  "notes": {
+    "hyphenation": "measure- + ments -> measurements",
+    "cross_column": "Introduction paragraph flows left->right column on page 1",
+    "eq1": "xi(alpha,beta) = sum_i alpha_i beta^i + lambda_0 e^{-x^2}",
+    "eq2": "Z = sum_k w_k sigma^2",
+    "table_merge": "Table 1 spans pages 2-3 with repeated header and same column geometry",
+    "header_footer": "Journal of Demo Physics / Vol. 42 / page numbers must be separated from body",
+    "scanned_page": "page 4 is image-only"
+  }
+}

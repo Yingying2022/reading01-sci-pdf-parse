@@ -1,0 +1,99 @@
+{
+  "summary": "Layout-aware scientific PDF parser; verified against a bundled synthetic corpus.",
+  "deviations_from_paper": [
+    {
+      "metric": "physical_consistency",
+      "reference_value": 1.0,
+      "actual_value": 1.0,
+      "explanation": "Reading-order probe score: key elements appear in the printed column order. physical_consistency (a rule check), not ssim.",
+      "evidence_artifact": "artifact-result"
+    },
+    {
+      "metric": "exact_match",
+      "reference_value": 1.0,
+      "actual_value": 1.0,
+      "explanation": "Binary structural check 'dehyphenation' on the demo corpus.",
+      "evidence_artifact": "artifact-result"
+    },
+    {
+      "metric": "exact_match",
+      "reference_value": 1.0,
+      "actual_value": 1.0,
+      "explanation": "Binary structural check 'no_header_footer' on the demo corpus.",
+      "evidence_artifact": "artifact-result"
+    },
+    {
+      "metric": "exact_match",
+      "reference_value": 1.0,
+      "actual_value": 1.0,
+      "explanation": "Binary structural check 'table_merge' on the demo corpus.",
+      "evidence_artifact": "artifact-result"
+    },
+    {
+      "metric": "exact_match",
+      "reference_value": 1.0,
+      "actual_value": 1.0,
+      "explanation": "Binary structural check 'section_hierarchy' on the demo corpus.",
+      "evidence_artifact": "artifact-result"
+    },
+    {
+      "metric": "relative_error",
+      "reference_value": 1.0,
+      "actual_value": 0.449,
+      "explanation": "Baseline-vs-skill gap is the 'usage gain' signal; the skill reaches the ground-truth score, the naive baseline does not.",
+      "evidence_artifact": "artifact-result"
+    }
+  ],
+  "envelope": [
+    {
+      "condition": "1-2 column born-digital paper",
+      "expected": "reading order correct"
+    },
+    {
+      "condition": "page with no text layer",
+      "expected": "marked needs_ocr; OCR if available"
+    },
+    {
+      "condition": "table continued across pages",
+      "expected": "merged when header matches"
+    },
+    {
+      "condition": "3+ columns / complex panels",
+      "expected": "best-effort, flagged in uncertainties"
+    }
+  ],
+  "failure_modes": [
+    {
+      "mode": "scanned page without OCR",
+      "effect": "status=partial, page flagged",
+      "recoverable": true
+    },
+    {
+      "mode": "encrypted PDF",
+      "effect": "status=failed with reason",
+      "recoverable": false
+    },
+    {
+      "mode": "glyph with no unicode mapping",
+      "effect": "reported, not fabricated",
+      "recoverable": false
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "ocr_dpi",
+      "default": 300,
+      "effect": "higher dpi -> better OCR, slower"
+    },
+    {
+      "param": "header/footer repeat threshold",
+      "default": 2,
+      "effect": "1 drops single-page headers"
+    },
+    {
+      "param": "gutter valley thresholds",
+      "effect": "affects column split on unusual layouts"
+    }
+  ],
+  "scope_note": "Synthetic 4-page corpus validates behaviour, not breadth. Not a real-paper benchmark."
+}

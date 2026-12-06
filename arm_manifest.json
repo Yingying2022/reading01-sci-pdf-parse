@@ -1,0 +1,118 @@
+{
+  "arm_version": "1.1",
+  "title": "sci-pdf-parse — layout-aware scientific PDF parsing skill",
+  "entrypoint": "scripts/run_case.py",
+  "environment": {
+    "python_version": ">=3.9",
+    "docker_image": null,
+    "dependencies": "pymupdf>=1.24 (optional: pytesseract, Pillow)",
+    "gpu_required": false,
+    "estimated_runtime_minutes": 0.2
+  },
+  "execution": {
+    "ran_at": "2026-12-06T09:49:35Z",
+    "wall_time_s": 25,
+    "exit_code": 0,
+    "log": "execution/run.log",
+    "artifacts": [
+      {
+        "id": "artifact-result",
+        "path": "execution/results/result.json",
+        "kind": "json",
+        "description": "parsed structure of demo.pdf"
+      },
+      {
+        "id": "artifact-naive",
+        "path": "execution/results/naive.json",
+        "kind": "json",
+        "description": "naive get_text baseline"
+      },
+      {
+        "id": "artifact-report-skill",
+        "path": "execution/results/report_skill.json",
+        "kind": "json",
+        "description": "ground-truth score of the skill"
+      },
+      {
+        "id": "artifact-report-naive",
+        "path": "execution/results/report_naive.json",
+        "kind": "json",
+        "description": "ground-truth score of the baseline"
+      },
+      {
+        "id": "artifact-compare",
+        "path": "execution/results/compare.json",
+        "kind": "json",
+        "description": "skill vs naive comparison"
+      }
+    ]
+  },
+  "expected_outputs": [
+    {
+      "name": "structured_parse",
+      "path": "execution/results/result.json",
+      "produced_by": [
+        "artifact-result"
+      ]
+    },
+    {
+      "name": "usage_gain_evidence",
+      "path": "execution/results/compare.json",
+      "produced_by": [
+        "artifact-compare"
+      ]
+    }
+  ],
+  "characterization": {
+    "path": "characterization.json"
+  },
+  "data_sources": [
+    {
+      "name": "demo corpus (synthetic, generated at runtime by tests/make_demo_pdf.py)",
+      "path": "tests/make_demo_pdf.py",
+      "license": "generated; no third-party data"
+    }
+  ],
+  "agents_used": [
+    {
+      "agent_id": "claude-code",
+      "role": "author + builder"
+    }
+  ],
+  "modalities": {
+    "execution": {
+      "files": [
+        "src/reproduce.py",
+        "execution/run.log",
+        "execution/results/result.json"
+      ],
+      "status": "complete"
+    },
+    "skills": {
+      "files": [
+        "SKILL.md",
+        "references/output_schema.md",
+        "references/troubleshooting.md"
+      ],
+      "status": "complete"
+    },
+    "characterization": {
+      "files": [
+        "characterization.json"
+      ],
+      "status": "complete"
+    },
+    "trace": {
+      "files": [
+        "trace/trace.jsonl"
+      ],
+      "status": "complete"
+    }
+  },
+  "handoff": {
+    "status": "partial",
+    "next_owner_hint": "extend column model to 3+ columns and true XY-cut banding",
+    "hypothesis": "cross-page table merge tolerates header-cell variation (merged vs split)",
+    "modality_notes": "figures located by caption only; image content intentionally not interpreted"
+  }
+}

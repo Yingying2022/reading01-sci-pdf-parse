@@ -1,0 +1,49 @@
+{
+  "expected_sequence": [
+    "Column-Aware Extraction of Scientific Documents",
+    "1. Introduction",
+    "Scientific literature arrives overwhelmingly as PDF",
+    "measurements must survive de-hyphenation intact",
+    "flows into the right column without duplication",
+    "2. Methods",
+    "2.1 Layout Model",
+    "vertical gutter into two",
+    "2.2 Table Construction",
+    "3. Results",
+    "Appendix A. Derivations",
+    "References",
+    "R. Smith et al."
+  ],
+  "dehyphenation": {
+    "joined": ["measurements", "literature-document", "two-column", "multi-column", "full-width"],
+    "broken": ["measure- ments", "measure-\n", "literature- document"]
+  },
+  "header_footer": {
+    "must_not_appear": ["Journal of Demo Physics", "Vol. 42, No. 3, 2026"]
+  },
+  "glyphs": {
+    "must_appear": ["ξ", "α", "β", "λ", "Σ", "σ", "λ₀", "x²", "wₖ"]
+  },
+  "tables": {
+    "expect_cross_page_merge": true
+  },
+  "hierarchy": {
+    "headings": [
+      {"text": "1. Introduction", "level": 1},
+      {"text": "2. Methods", "level": 1},
+      {"text": "2.1 Layout Model", "level": 2},
+      {"text": "2.2 Table Construction", "level": 2},
+      {"text": "3. Results", "level": 1},
+      {"text": "Appendix A. Derivations", "level": 1},
+      {"text": "References", "level": 1}
+    ]
+  },
+  "weights": {
+    "reading_order": 2.0,
+    "dehyphenation": 1.5,
+    "no_header_footer": 1.0,
+    "glyph_fidelity": 1.5,
+    "table_merge": 1.5,
+    "section_hierarchy": 1.5
+  }
+}

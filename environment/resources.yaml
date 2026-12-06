@@ -1,0 +1,59 @@
+# Resource manifest for the sci-pdf-parse skill.
+# Declared paths are relative to the submission root. The evaluator installs the
+# skill under /skills/weekly-skill and runs the pinned image below.
+name: sci-pdf-parse
+version: 1.0.0
+kind: skill
+entrypoint: SKILL.md
+description: >
+  Layout-aware scientific PDF parsing: multi-column reading order, table and
+  cross-page table reconstruction, formula / glyph fidelity, section hierarchy,
+  running header-footer removal, and an explicit scanned-page (OCR) route.
+
+runtime:
+  python: ">=3.9"
+  required:
+    - name: pymupdf
+      version: ">=1.24"
+      install: "pip install pymupdf"
+      provenance: "https://pypi.org/project/PyMuPDF/"
+      note: "AGPL-3.0; ships with the pinned scientific-python image in this topic."
+  optional:
+    - name: pytesseract
+      install: "pip install pytesseract Pillow"
+      note: "OCR for scanned pages; a Tesseract binary must be on PATH."
+    - name: tesseract-binary
+      note: "Windows: UB-Mannheim build; Debian: apt-get install tesseract-ocr; macOS: brew install tesseract"
+  gpu_required: false
+  network_required: false
+
+bundled_files:
+  # All bundled files are UTF-8 text (Skill resource rule: text only, <=50 files,
+  # <=500KB each, <=2MB total). The demo PDF and the comparison figure are NOT
+  # shipped; they are generated at runtime by tests/make_demo_pdf.py and
+  # src/make_figure.py respectively, so the package stays text-only.
+  - SKILL.md
+  - README.md
+  - scripts/sci_pdf_parser.py
+  - scripts/run_case.py
+  - scripts/verify_against_truth.py
+  - tests/make_demo_pdf.py
+  - tests/baseline_naive.py
+  - demo/verification_spec.json
+  - demo/ground_truth.json
+  - references/output_schema.md
+  - references/evaluation.md
+  - references/troubleshooting.md
+
+entry_points:
+  parse_one: "python scripts/sci_pdf_parser.py <pdf> -o <out.json>"
+  run_case: "python scripts/run_case.py --case <case.json> --out <result.json>"
+
+output_contract:
+  file: result.json
+  required_fields: [case_id, status, document, evidence, uncertainties, provenance]
+
+limits:
+  - "Figures are located by caption only; image content is not interpreted."
+  - "Robust for 1-2 column layouts; 3+ columns are best-effort and flagged."
+  - "Scanned pages are reported as needs_ocr when OCR tooling is unavailable."

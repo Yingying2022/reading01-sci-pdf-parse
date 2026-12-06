@@ -1,0 +1,33 @@
+{
+  "overall": {
+    "naive": 0.449,
+    "skill": 1.0,
+    "delta": 0.551
+  },
+  "checks": {
+    "reading_order": {
+      "naive": 0.615,
+      "skill": 1.0
+    },
+    "dehyphenation": {
+      "naive": 0.875,
+      "skill": 1.0
+    },
+    "no_header_footer": {
+      "naive": 0.0,
+      "skill": 1.0
+    },
+    "glyph_fidelity": {
+      "naive": 1.0,
+      "skill": 1.0
+    },
+    "table_merge": {
+      "naive": 0.0,
+      "skill": 1.0
+    },
+    "section_hierarchy": {
+      "naive": 0.0,
+      "skill": 1.0
+    }
+  }
+}

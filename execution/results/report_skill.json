@@ -1,0 +1,76 @@
+{
+  "overall": 1.0,
+  "checks": {
+    "reading_order": {
+      "score": 1.0,
+      "hits": [
+        "Column-Aware Extraction of Scientific Documents",
+        "1. Introduction",
+        "Scientific literature arrives overwhelmingly as PDF",
+        "measurements must survive de-hyphenation intact",
+        "flows into the right column without duplication",
+        "2. Methods",
+        "2.1 Layout Model",
+        "vertical gutter into two",
+        "2.2 Table Construction",
+        "3. Results",
+        "Appendix A. Derivations",
+        "References",
+        "R. Smith et al."
+      ],
+      "issues": []
+    },
+    "dehyphenation": {
+      "score": 1.0,
+      "joined_ok": [
+        "measurements",
+        "literature-document",
+        "two-column",
+        "multi-column",
+        "full-width"
+      ],
+      "artifacts_present": []
+    },
+    "no_header_footer": {
+      "score": 1.0,
+      "leaked": []
+    },
+    "glyph_fidelity": {
+      "score": 1.0,
+      "present": [
+        "ξ",
+        "α",
+        "β",
+        "λ",
+        "Σ",
+        "σ",
+        "λ₀",
+        "x²",
+        "wₖ"
+      ],
+      "missing": []
+    },
+    "table_merge": {
+      "score": 1.0,
+      "merged_table_page": 2,
+      "continued_on": [
+        3
+      ],
+      "rows_after_merge": 6
+    },
+    "section_hierarchy": {
+      "score": 1.0,
+      "ok": [
+        "1. Introduction",
+        "2. Methods",
+        "2.1 Layout Model",
+        "2.2 Table Construction",
+        "3. Results",
+        "Appendix A. Derivations",
+        "References"
+      ],
+      "issues": []
+    }
+  },
+  "result_status": "partial"
+}

@@ -1,0 +1,465 @@
+{
+  "case_id": "demo.pdf",
+  "status": "partial",
+  "document": {
+    "source_file": "demo.pdf",
+    "page_count": 4,
+    "page_width": 612.0,
+    "body_font_size": 10.0,
+    "title": "Column-Aware Extraction of Scientific Documents: A Demonstration Corpus",
+    "authors": [
+      "A. Researcher",
+      "B. Author"
+    ],
+    "affiliations": [
+      "Demo Institute of Document Structure, Example City 00000, Demo Country"
+    ],
+    "abstract": "We present a compact demonstration corpus for evaluating literature-document parsing: multi-column reading order, merged table cells, formula fidelity and scanned-page handling.",
+    "sections": [
+      {
+        "level": 1,
+        "number": null,
+        "heading": "Column-Aware Extraction of Scientific Documents: A Demonstration Corpus",
+        "page": 1,
+        "bbox": [
+          2.5,
+          69.74,
+          501.07,
+          87.46
+        ],
+        "paragraphs": [
+          {
+            "kind": "body",
+            "page": 1,
+            "bbox": [
+              193.96,
+              95.09,
+              309.95,
+              106.16
+            ],
+            "text": "A. Researcher and B. Author"
+          },
+          {
+            "kind": "body",
+            "page": 1,
+            "bbox": [
+              129.46,
+              109.87,
+              374.34,
+              118.73
+            ],
+            "text": "Demo Institute of Document Structure, Example City 00000, Demo Country"
+          },
+          {
+            "kind": "body",
+            "page": 1,
+            "bbox": [
+              54.0,
+              131.98,
+              305.44,
+              163.94
+            ],
+            "text": "Abstract—We present a compact demonstration corpus for evaluating literature-document parsing: multi-column reading order, merged table cells, formula fidelity and scanned-page handling."
+          }
+        ],
+        "tables": [],
+        "formulas": []
+      },
+      {
+        "level": 1,
+        "number": "1",
+        "heading": "1. Introduction",
+        "page": 1,
+        "bbox": [
+          54.0,
+          185.31,
+          125.28,
+          198.59
+        ],
+        "paragraphs": [
+          {
+            "kind": "body",
+            "page": 1,
+            "bbox": [
+              54.0,
+              205.09,
+              298.68,
+              325.96
+            ],
+            "text": "Scientific literature arrives overwhelmingly as PDF, a format optimised for print rather than for machines. Reliable extraction of two-column scientific articles therefore requires an explicit model of layout, not just character dumping. A paragraph that begins in the left column continues at the top of the right column, and long measurements must survive de-hyphenation intact. The rest of this corpus exercises tables, equations and scanned pages so that every stage can be checked."
+          },
+          {
+            "kind": "body",
+            "page": 1,
+            "bbox": [
+              316.0,
+              187.09,
+              550.2,
+              234.76
+            ],
+            "text": "flows into the right column without duplication, the way a reader follows printed text. Any tool that sorts lines purely by vertical position will interleave these two columns and produce corrupted sentences."
+          }
+        ],
+        "tables": [],
+        "formulas": []
+      },
+      {
+        "level": 1,
+        "number": "2",
+        "heading": "2. Methods",
+        "page": 1,
+        "bbox": [
+          316.0,
+          248.11,
+          369.98,
+          261.39
+        ],
+        "paragraphs": [],
+        "tables": [],
+        "formulas": []
+      },
+      {
+        "level": 2,
+        "number": "2.1",
+        "heading": "2.1 Layout Model",
+        "page": 1,
+        "bbox": [
+          316.0,
+          266.11,
+          402.27,
+          279.39
+        ],
+        "paragraphs": [
+          {
+            "kind": "body",
+            "page": 1,
+            "bbox": [
+              316.0,
+              285.89,
+              545.48,
+              333.56
+            ],
+            "text": "The page is partitioned by a vertical gutter into two independent columns; full-width blocks such as titles and the abstract are recognised as spanning elements and are kept outside the column flow."
+          },
+          {
+            "kind": "body",
+            "page": 1,
+            "bbox": [
+              316.0,
+              362.89,
+              535.24,
+              398.36
+            ],
+            "text": "Here λ₀ is the reference rate and x the reduced coordinate. Equation (1) mixes Greek letters, true subscripts, superscripts and a Unicode superscript two."
+          },
+          {
+            "kind": "footnote",
+            "page": 1,
+            "bbox": [
+              316.0,
+              736.87,
+              467.2,
+              745.73
+            ],
+            "text": "†Both authors contributed equally to this work."
+          },
+          {
+            "kind": "caption",
+            "page": 2,
+            "bbox": [
+              0.0,
+              71.98,
+              239.7,
+              81.94
+            ],
+            "text": "Table 1. Sample measurements across three detectors (part 1 of 2)."
+          }
+        ],
+        "tables": [],
+        "formulas": [
+          {
+            "page": 1,
+            "text": "ξ(α, β) = Σ i α i β i + λ 0 e −x² (1)"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "number": "2.2",
+        "heading": "2.2 Table Construction",
+        "page": 2,
+        "bbox": [
+          54.0,
+          181.31,
+          164.22,
+          194.59
+        ],
+        "paragraphs": [
+          {
+            "kind": "caption",
+            "page": 2,
+            "bbox": [
+              54.0,
+              201.09,
+              285.08,
+              236.56
+            ],
+            "text": "Table 1 continues on the next page with the same column geometry and a repeated header row; a parser must merge the two fragments into one logical table."
+          },
+          {
+            "kind": "body",
+            "page": 2,
+            "bbox": [
+              316.0,
+              183.09,
+              550.19,
+              206.36
+            ],
+            "text": "Scanned pages, encrypted files and garbled font encodings are handled by explicit fallbacks rather than silent failure."
+          },
+          {
+            "kind": "caption",
+            "page": 3,
+            "bbox": [
+              0.0,
+              65.98,
+              279.66,
+              75.94
+            ],
+            "text": "Table 1. Sample measurements across three detectors (part 2 of 2, continued)."
+          }
+        ],
+        "tables": [],
+        "formulas": []
+      },
+      {
+        "level": 1,
+        "number": "3",
+        "heading": "3. Results",
+        "page": 3,
+        "bbox": [
+          54.0,
+          161.31,
+          101.29,
+          174.59
+        ],
+        "paragraphs": [
+          {
+            "kind": "body",
+            "page": 3,
+            "bbox": [
+              54.0,
+              181.09,
+              283.49,
+              216.56
+            ],
+            "text": "The measured responses cluster around unity, confirming that the demonstration corpus behaves like the real literature it imitates."
+          }
+        ],
+        "tables": [],
+        "formulas": []
+      },
+      {
+        "level": 1,
+        "number": null,
+        "heading": "Appendix A. Derivations",
+        "page": 3,
+        "bbox": [
+          54.0,
+          231.91,
+          174.9,
+          245.19
+        ],
+        "paragraphs": [
+          {
+            "kind": "body",
+            "page": 3,
+            "bbox": [
+              54.0,
+              267.89,
+              194.64,
+              278.96
+            ],
+            "text": "with weights wₖ normalised to one."
+          }
+        ],
+        "tables": [],
+        "formulas": [
+          {
+            "page": 3,
+            "text": "Z = ∑ k w k σ 2 (2)"
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "number": null,
+        "heading": "References",
+        "page": 3,
+        "bbox": [
+          54.0,
+          292.31,
+          107.23,
+          305.59
+        ],
+        "paragraphs": [
+          {
+            "kind": "reference",
+            "page": 3,
+            "bbox": [
+              54.0,
+              310.98,
+              257.8,
+              353.94
+            ],
+            "text": "[1] R. Smith et al., On the Reading Order of Documents, J. Irreproducible Parsing 12, 34 (2020). [2] T. Nguyen and K. Lee, Table Structure Recovery, Proc. DOCENG 21, 56 (2021)."
+          },
+          {
+            "kind": "reference",
+            "page": 3,
+            "bbox": [
+              316.0,
+              247.98,
+              543.74,
+              257.94
+            ],
+            "text": "Figure 1. Simulated decay curve; the ordinate is dimensionless."
+          }
+        ],
+        "tables": [],
+        "formulas": []
+      }
+    ],
+    "tables": [
+      {
+        "page": 2,
+        "index": 0,
+        "bbox": [
+          54.0,
+          94.0,
+          558.0,
+          166.0
+        ],
+        "n_rows": 6,
+        "n_cols": 5,
+        "rows": [
+          [
+            "Detector",
+            "Response (merged header)",
+            "",
+            "Gain",
+            "Notes"
+          ],
+          [
+            "Alpha­1",
+            "0.83",
+            "0.91",
+            "2.1",
+            "calibrated"
+          ],
+          [
+            "",
+            "0.87",
+            "0.89",
+            "2.1",
+            "calibrated"
+          ],
+          [
+            "Beta­2",
+            "1.02",
+            "0.97",
+            "3.4",
+            "reference"
+          ],
+          [
+            "Gamma­3",
+            "0.66",
+            "0.71",
+            "1.8",
+            "low gain"
+          ],
+          [
+            "Delta­4",
+            "0.79",
+            "0.80",
+            "1.9",
+            "prototype"
+          ]
+        ],
+        "suspected_merges": [],
+        "markdown": "| Detector | Response (merged header) |  | Gain | Notes |\n| --- | --- | --- | --- | --- |\n| Alpha­1 | 0.83 | 0.91 | 2.1 | calibrated |\n|  | 0.87 | 0.89 | 2.1 | calibrated |\n| Beta­2 | 1.02 | 0.97 | 3.4 | reference |\n| Gamma­3 | 0.66 | 0.71 | 1.8 | low gain |\n| Delta­4 | 0.79 | 0.80 | 1.9 | prototype |",
+        "continued_on_pages": [
+          3
+        ]
+      }
+    ],
+    "formulas": [
+      {
+        "page": 1,
+        "bbox": [
+          346.0,
+          341.69,
+          558.0,
+          358.76
+        ],
+        "text": "ξ(α, β) = Σ i α i β i + λ 0 e −x² (1)",
+        "number": "1"
+      },
+      {
+        "page": 3,
+        "bbox": [
+          74.0,
+          251.36,
+          296.0,
+          265.76
+        ],
+        "text": "Z = ∑ k w k σ 2 (2)",
+        "number": "2"
+      }
+    ],
+    "references": [
+      "[1] R. Smith et al., On the Reading Order of Documents, J. Irreproducible Parsing 12, 34 (2020). [2] T. Nguyen and K. Lee, Table Structure Recovery, Proc. DOCENG 21, 56 (2021).",
+      "Figure 1. Simulated decay curve; the ordinate is dimensionless."
+    ],
+    "captions": [
+      {
+        "page": 2,
+        "text": "Table 1. Sample measurements across three detectors (part 1 of 2)."
+      },
+      {
+        "page": 2,
+        "text": "Table 1 continues on the next page with the same column geometry and a repeated header row; a parser must merge the two fragments into one logical table."
+      },
+      {
+        "page": 3,
+        "text": "Table 1. Sample measurements across three detectors (part 2 of 2, continued)."
+      }
+    ],
+    "footnotes": [
+      {
+        "page": 1,
+        "text": "†Both authors contributed equally to this work."
+      }
+    ]
+  },
+  "evidence": {
+    "scanned_pages": [
+      4
+    ],
+    "headers_footers_removed": 6,
+    "note": "Every element carries page + bbox tracing back to the source PDF."
+  },
+  "uncertainties": [
+    "One or more pages have no text layer and OCR tooling was unavailable; their content is reported as needs_ocr rather than guessed."
+  ],
+  "warnings": [
+    "page 4: no text layer and OCR unavailable (pytesseract/Pillow not installed); marked needs_ocr."
+  ],
+  "provenance": {
+    "parser": "sci_pdf_parser.py",
+    "parser_version": "1.0.0",
+    "engine": "PyMuPDF 1.27.2.3",
+    "ocr_used": false,
+    "ocr_dpi": 300
+  }
+}

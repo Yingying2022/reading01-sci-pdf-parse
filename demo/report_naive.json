@@ -1,0 +1,128 @@
+{
+  "overall": 0.449,
+  "checks": {
+    "reading_order": {
+      "score": 0.615,
+      "hits": [
+        "Column-Aware Extraction of Scientific Documents",
+        "1. Introduction",
+        "Scientific literature arrives overwhelmingly as PDF",
+        "2.2 Table Construction",
+        "3. Results",
+        "Appendix A. Derivations",
+        "References",
+        "R. Smith et al."
+      ],
+      "issues": [
+        {
+          "key": "measurements must survive de-hyphenation intact",
+          "reason": "not found"
+        },
+        {
+          "key": "flows into the right column without duplication",
+          "reason": "found but out of expected order"
+        },
+        {
+          "key": "2. Methods",
+          "reason": "found but out of expected order"
+        },
+        {
+          "key": "2.1 Layout Model",
+          "reason": "found but out of expected order"
+        },
+        {
+          "key": "vertical gutter into two",
+          "reason": "found but out of expected order"
+        }
+      ]
+    },
+    "dehyphenation": {
+      "score": 0.875,
+      "joined_ok": [
+        "measurements",
+        "literature-document",
+        "two-column",
+        "multi-column",
+        "full-width"
+      ],
+      "artifacts_present": [
+        "measure-\n"
+      ]
+    },
+    "no_header_footer": {
+      "score": 0.0,
+      "leaked": [
+        "Journal of Demo Physics",
+        "Vol. 42, No. 3, 2026"
+      ]
+    },
+    "glyph_fidelity": {
+      "score": 1.0,
+      "present": [
+        "ξ",
+        "α",
+        "β",
+        "λ",
+        "Σ",
+        "σ",
+        "λ₀",
+        "x²",
+        "wₖ"
+      ],
+      "missing": []
+    },
+    "table_merge": {
+      "score": 0.0,
+      "note": "expected a merged cross-page table, found none"
+    },
+    "section_hierarchy": {
+      "score": 0.0,
+      "ok": [],
+      "issues": [
+        {
+          "text": "1. Introduction",
+          "expected_level": 1,
+          "found": null,
+          "found_level": null
+        },
+        {
+          "text": "2. Methods",
+          "expected_level": 1,
+          "found": null,
+          "found_level": null
+        },
+        {
+          "text": "2.1 Layout Model",
+          "expected_level": 2,
+          "found": null,
+          "found_level": null
+        },
+        {
+          "text": "2.2 Table Construction",
+          "expected_level": 2,
+          "found": null,
+          "found_level": null
+        },
+        {
+          "text": "3. Results",
+          "expected_level": 1,
+          "found": null,
+          "found_level": null
+        },
+        {
+          "text": "Appendix A. Derivations",
+          "expected_level": 1,
+          "found": null,
+          "found_level": null
+        },
+        {
+          "text": "References",
+          "expected_level": 1,
+          "found": null,
+          "found_level": null
+        }
+      ]
+    }
+  },
+  "result_status": "success"
+}
