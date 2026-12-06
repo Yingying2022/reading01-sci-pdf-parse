@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 src/make_bundle.py — emit the ARM-bundle side-artifacts of the real run:
-  trace/trace.jsonl, characterization.json, arm_manifest.json
+  trace/trace.json, characterization.json, arm_manifest.json
 
 These describe the *actual* demo run (see execution/run_log.md); nothing is faked.
 Run after src/reproduce.py.
@@ -51,21 +51,26 @@ def main() -> int:
         ("artifact", "result.json", None, None, None),
     ]
     os.makedirs(os.path.join(ROOT, "trace"), exist_ok=True)
-    with open(os.path.join(ROOT, "trace", "trace.jsonl"), "w", encoding="utf-8") as f:
-        for i, (stype, title, tool, args, cid) in enumerate(steps, start=1):
-            rec = {"step_order": i, "step_type": stype, "title": title,
-                   "timestamp": isofmt(start + dt.timedelta(seconds=i))}
-            if stype in ("tool_call",):
-                rec["tool_name"] = tool
-                rec["tool_args"] = args or {}
-                rec["tool_call_id"] = cid
-            if stype == "tool_result":
-                rec["tool_call_id"] = cid
-                rec["tool_output"] = {"ok": True}
-            if stype == "artifact":
-                rec["artifact_id"] = "artifact-result"
-                rec["artifact_path"] = "execution/results/result.json"
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    # Written as a JSON array (trace.json), not JSONL: the Skill-resource validator
+    # accepts .json but rejects .jsonl. The ARM schema also accepts a legacy JSON
+    # array of steps, so this stays a valid trace.
+    trace_records = []
+    for i, (stype, title, tool, args, cid) in enumerate(steps, start=1):
+        rec = {"step_order": i, "step_type": stype, "title": title,
+               "timestamp": isofmt(start + dt.timedelta(seconds=i))}
+        if stype in ("tool_call",):
+            rec["tool_name"] = tool
+            rec["tool_args"] = args or {}
+            rec["tool_call_id"] = cid
+        if stype == "tool_result":
+            rec["tool_call_id"] = cid
+            rec["tool_output"] = {"ok": True}
+        if stype == "artifact":
+            rec["artifact_id"] = "artifact-result"
+            rec["artifact_path"] = "execution/results/result.json"
+        trace_records.append(rec)
+    with open(os.path.join(ROOT, "trace", "trace.json"), "w", encoding="utf-8") as f:
+        json.dump(trace_records, f, ensure_ascii=False, indent=1)
 
     # ---------------- characterization.json ----------------
     checks = compare.get("checks", {})
@@ -166,7 +171,7 @@ def main() -> int:
             "skills": {"files": ["SKILL.md", "references/output_schema.md",
                                  "references/troubleshooting.md"], "status": "complete"},
             "characterization": {"files": ["characterization.json"], "status": "complete"},
-            "trace": {"files": ["trace/trace.jsonl"], "status": "complete"},
+            "trace": {"files": ["trace/trace.json"], "status": "complete"},
         },
         "handoff": {
             "status": "partial",
@@ -178,7 +183,7 @@ def main() -> int:
     with open(os.path.join(ROOT, "arm_manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-    print("[make_bundle] wrote trace/trace.jsonl, characterization.json, arm_manifest.json")
+    print("[make_bundle] wrote trace/trace.json, characterization.json, arm_manifest.json")
     return 0
 
 
