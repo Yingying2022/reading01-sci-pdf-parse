@@ -32,6 +32,7 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 from dataclasses import dataclass, field, asdict
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -134,6 +135,34 @@ def clean_line_text(s: str) -> str:
     s = normalize_whitespace(s)
     s = re.sub(r"[ \t]+", " ", s)
     return s.strip()
+
+
+_OK_PUNCT = set(".,;:!?%()[]{}<>/\\|+-=*&^~@#$'\"`’‘“”·、。，；：！？（）【】《》…—–／＼　")
+# legitimate math / symbol glyphs that are NOT alphanumeric but are real content
+_OK_MATH = set("∑∏∫√±×÷≤≥≠≈∞∂∇∈∀∃→←↔⊂⊃∪∩⋅∘∼≅≡∝⊥∥∠°′″†‡§¶")
+_REPLACEMENT = "�﻿□▯"   # replacement char / BOM / white squares
+
+
+def garbage_ratio(text: str) -> float:
+    """Fraction of characters that look like missing/garbled glyphs.
+
+    A PDF whose font lacks a ToUnicode map yields replacement characters, boxes
+    or control bytes instead of letters — the "乱码字体" case. Prose (Latin or
+    CJK) and formula symbols score near 0; a broken font scores high.
+    """
+    if not text:
+        return 0.0
+    bad = 0
+    for ch in text:
+        if ch in _REPLACEMENT:
+            bad += 1
+        elif ch.isalnum() or ch.isspace() or ch in _OK_PUNCT or ch in _OK_MATH:
+            continue
+        elif ord(ch) < 0x20 and ch not in "\n\r\t":
+            bad += 1
+        else:
+            bad += 1
+    return bad / len(text)
 
 
 # --- de-hyphenation: measure- + ments -> measurements ----------------------- #
@@ -562,6 +591,7 @@ def extract_tables(page: "fitz.Page", page_index: int) -> List[Dict[str, Any]]:
             "rows": rows,
             "suspected_merges": merged,
             "markdown": table_to_markdown(rows),
+            "html": table_to_html(rows),
         })
     return tables
 
@@ -578,6 +608,24 @@ def table_to_markdown(rows: List[List[str]]) -> str:
     for r in rows[1:]:
         out.append("| " + " | ".join(esc(c) for c in r) + " |")
     return "\n".join(out)
+
+
+def table_to_html(rows: List[List[str]]) -> str:
+    """Same table as HTML, for consumers that prefer markup over Markdown."""
+    if not rows:
+        return ""
+    ncol = max(len(r) for r in rows)
+    rows = [list(r) + [""] * (ncol - len(r)) for r in rows]
+    def esc(c: str) -> str:
+        return (str(c).replace("&", "&amp;").replace("<", "&lt;")
+                .replace(">", "&gt;").replace("\n", " ").strip())
+    parts = ["<table>"]
+    parts.append("<thead><tr>" + "".join(f"<th>{esc(c)}</th>" for c in rows[0]) + "</tr></thead>")
+    parts.append("<tbody>")
+    for r in rows[1:]:
+        parts.append("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>")
+    parts.append("</tbody></table>")
+    return "".join(parts)
 
 
 def _bbox_coverage(bb: Tuple[float, float, float, float], rect: "fitz.Rect") -> float:
@@ -616,6 +664,7 @@ def merge_cross_page_tables(tables: List[Dict[str, Any]]) -> List[Dict[str, Any]
                 prev["rows"].extend(t["rows"][1:])      # drop repeated header
                 prev["n_rows"] = len(prev["rows"])
                 prev["markdown"] = table_to_markdown(prev["rows"])
+                prev["html"] = table_to_html(prev["rows"])
                 prev.setdefault("continued_on_pages", []).append(t["page"])
                 continue
         out.append(t)
@@ -678,6 +727,7 @@ def parse_pdf(path: str, use_ocr: bool = True, ocr_dpi: int = 300,
                        "(e.g. qpdf --decrypt in.pdf out.pdf) before parsing.")
     warnings: List[str] = []
     uncertainties: List[str] = []
+    _t0 = time.time()
 
     page_heights = [float(p.rect.height) for p in doc]
     page_width = float(doc[0].rect.width) if len(doc) else 612.0
@@ -773,6 +823,15 @@ def parse_pdf(path: str, use_ocr: bool = True, ocr_dpi: int = 300,
 
     all_tables = merge_cross_page_tables(all_tables)
 
+    # --- garbled / missing-glyph font detection ---
+    sample = "\n".join(b.text for b in flat if b.text)[:20000]
+    garb = garbage_ratio(sample)
+    if garb > 0.15 and sample:
+        warnings.append(
+            f"possible garbled font: {garb:.0%} of extracted characters are not "
+            f"letters/digits/punctuation — the PDF's font may lack a Unicode "
+            f"(ToUnicode) map; text for those glyphs is unreliable.")
+
     # --- honest status ---
     status = "success"
     if scanned_pages and any("OCR unavailable" in w for w in warnings):
@@ -783,6 +842,11 @@ def parse_pdf(path: str, use_ocr: bool = True, ocr_dpi: int = 300,
     if not flat:
         status = "failed"
         warnings.append("No extractable text found in the document.")
+    if garb > 0.25 and sample and status == "success":
+        status = "partial"
+        uncertainties.append(
+            f"A high share of characters ({garb:.0%}) look like missing glyphs; "
+            f"the affected text is unreliable and should be checked against the page.")
     if any("find_tables failed" in str(t.get("error", "")) for t in all_tables):
         status = "partial" if status == "success" else status
 
@@ -808,6 +872,7 @@ def parse_pdf(path: str, use_ocr: bool = True, ocr_dpi: int = 300,
         "evidence": {
             "scanned_pages": scanned_pages,
             "headers_footers_removed": sum(len(v) for v in drop.values()),
+            "garbage_ratio": round(garb, 4),
             "note": "Every element carries page + bbox tracing back to the source PDF.",
         },
         "uncertainties": uncertainties,
@@ -818,6 +883,7 @@ def parse_pdf(path: str, use_ocr: bool = True, ocr_dpi: int = 300,
             "engine": f"PyMuPDF {fitz.VersionBind}",
             "ocr_used": bool(scanned_pages and use_ocr and not any("OCR unavailable" in w for w in warnings)),
             "ocr_dpi": ocr_dpi if scanned_pages else None,
+            "parse_seconds": round(time.time() - _t0, 3),
         },
     }
     doc.close()

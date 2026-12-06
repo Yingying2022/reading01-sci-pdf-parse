@@ -388,6 +388,7 @@
         ],
         "suspected_merges": [],
         "markdown": "| Detector | Response (merged header) |  | Gain | Notes |\n| --- | --- | --- | --- | --- |\n| Alpha­1 | 0.83 | 0.91 | 2.1 | calibrated |\n|  | 0.87 | 0.89 | 2.1 | calibrated |\n| Beta­2 | 1.02 | 0.97 | 3.4 | reference |\n| Gamma­3 | 0.66 | 0.71 | 1.8 | low gain |\n| Delta­4 | 0.79 | 0.80 | 1.9 | prototype |",
+        "html": "<table><thead><tr><th>Detector</th><th>Response (merged header)</th><th></th><th>Gain</th><th>Notes</th></tr></thead><tbody><tr><td>Alpha­1</td><td>0.83</td><td>0.91</td><td>2.1</td><td>calibrated</td></tr><tr><td></td><td>0.87</td><td>0.89</td><td>2.1</td><td>calibrated</td></tr><tr><td>Beta­2</td><td>1.02</td><td>0.97</td><td>3.4</td><td>reference</td></tr><tr><td>Gamma­3</td><td>0.66</td><td>0.71</td><td>1.8</td><td>low gain</td></tr><tr><td>Delta­4</td><td>0.79</td><td>0.80</td><td>1.9</td><td>prototype</td></tr></tbody></table>",
         "continued_on_pages": [
           3
         ]
@@ -447,6 +448,7 @@
       4
     ],
     "headers_footers_removed": 6,
+    "garbage_ratio": 0.0004,
     "note": "Every element carries page + bbox tracing back to the source PDF."
   },
   "uncertainties": [
@@ -460,6 +462,7 @@
     "parser_version": "1.0.0",
     "engine": "PyMuPDF 1.27.2.3",
     "ocr_used": false,
-    "ocr_dpi": 300
+    "ocr_dpi": 300,
+    "parse_seconds": 0.082
   }
 }

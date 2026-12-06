@@ -10,10 +10,10 @@ points, so any claim can be traced to the source page and region.
 | `case_id` | string\|null | echoed from the case bundle, else the file name |
 | `status` | `success`\|`partial`\|`failed` | honest run status (see below) |
 | `document` | object | the parsed document (see below) |
-| `evidence` | object | what the parser observed (scanned pages, headers removed) |
+| `evidence` | object | what the parser observed (scanned pages, headers removed, `garbage_ratio`) |
 | `uncertainties` | string[] | what could **not** be determined, stated as such |
-| `warnings` | string[] | non-fatal issues (missing OCR, table engine error) |
-| `provenance` | object | parser name/version, engine, OCR usage |
+| `warnings` | string[] | non-fatal issues (missing OCR, table engine error, garbled font) |
+| `provenance` | object | parser name/version, engine, OCR usage, `parse_seconds` |
 | `error` | string | present only when `status = failed` |
 
 ### Status semantics
@@ -66,6 +66,7 @@ points, so any claim can be traced to the source page and region.
 | `rows` | string[][] | cell text (merged cells appear as empty continuations) |
 | `suspected_merges` | object[] | `{row, col, span}` heuristic |
 | `markdown` | string | Markdown rendering |
+| `html` | string | HTML rendering (`<table>`), same grid |
 | `continued_on_pages` | int[] | present when a cross-page table was merged |
 
 ## Guarantees and non-guarantees

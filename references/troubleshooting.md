@@ -10,6 +10,7 @@
 | Columns interleaved | layout is 3+ columns, or a full-width figure splits the page oddly | Parser targets 1–2 columns robustly; 3-column output may need a manual split. Noted in `uncertainties`. |
 | Table rows shifted by one column | merged cells read as empty continuations | Check `tables[].suspected_merges`; merged cells appear as `""` after the spanning cell. |
 | Greek letters show as `?` or missing | the PDF font has no Unicode mapping | Reported in `glyph_fidelity` terms; the raw glyph may be unrecoverable (a scan would need OCR). |
+| Text is boxes / replacement characters (乱码) | font lacks a ToUnicode map | Detected automatically: `evidence.garbage_ratio` rises, a `warnings` entry names it, and `status` becomes `partial`. The affected text is flagged unreliable rather than silently passed on. |
 | `find_tables failed: …` | malformed vector grid | Table is skipped with an error entry; body text is unaffected. `status: partial`. |
 
 ## Installing OCR (for scanned pages)
