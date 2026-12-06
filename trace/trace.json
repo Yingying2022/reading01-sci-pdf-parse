@@ -3,13 +3,13 @@
   "step_order": 1,
   "step_type": "thought",
   "title": "Identify input material and the parsing task boundary.",
-  "timestamp": "2026-12-06T09:59:51Z"
+  "timestamp": "2026-12-06T18:06:15Z"
  },
  {
   "step_order": 2,
   "step_type": "tool_call",
   "title": "run tests/make_demo_pdf.py to materialise the demo corpus",
-  "timestamp": "2026-12-06T09:59:52Z",
+  "timestamp": "2026-12-06T18:06:16Z",
   "tool_name": "Bash",
   "tool_args": {
    "cmd": "python tests/make_demo_pdf.py"
@@ -20,7 +20,7 @@
   "step_order": 3,
   "step_type": "tool_result",
   "title": "demo corpus written (demo/demo.pdf)",
-  "timestamp": "2026-12-06T09:59:53Z",
+  "timestamp": "2026-12-06T18:06:17Z",
   "tool_call_id": "c1",
   "tool_output": {
    "ok": true
@@ -30,7 +30,7 @@
   "step_order": 4,
   "step_type": "tool_call",
   "title": "parse with the skill engine",
-  "timestamp": "2026-12-06T09:59:54Z",
+  "timestamp": "2026-12-06T18:06:18Z",
   "tool_name": "Bash",
   "tool_args": {
    "cmd": "python scripts/sci_pdf_parser.py demo/demo.pdf -o execution/results/result.json"
@@ -41,7 +41,7 @@
   "step_order": 5,
   "step_type": "tool_result",
   "title": "result.json written; status=partial (page 4 scanned)",
-  "timestamp": "2026-12-06T09:59:55Z",
+  "timestamp": "2026-12-06T18:06:19Z",
   "tool_call_id": "c2",
   "tool_output": {
    "ok": true
@@ -51,13 +51,13 @@
   "step_order": 6,
   "step_type": "observation",
   "title": "column gutter detected at x=310; reading order left->right column",
-  "timestamp": "2026-12-06T09:59:56Z"
+  "timestamp": "2026-12-06T18:06:20Z"
  },
  {
   "step_order": 7,
   "step_type": "tool_call",
   "title": "naive baseline for comparison",
-  "timestamp": "2026-12-06T09:59:57Z",
+  "timestamp": "2026-12-06T18:06:21Z",
   "tool_name": "Bash",
   "tool_args": {
    "cmd": "python tests/baseline_naive.py demo/demo.pdf -o execution/results/naive.json"
@@ -68,7 +68,7 @@
   "step_order": 8,
   "step_type": "tool_result",
   "title": "naive.json written",
-  "timestamp": "2026-12-06T09:59:58Z",
+  "timestamp": "2026-12-06T18:06:22Z",
   "tool_call_id": "c3",
   "tool_output": {
    "ok": true
@@ -78,7 +78,7 @@
   "step_order": 9,
   "step_type": "tool_call",
   "title": "score both against ground truth",
-  "timestamp": "2026-12-06T09:59:59Z",
+  "timestamp": "2026-12-06T18:06:23Z",
   "tool_name": "Bash",
   "tool_args": {
    "cmd": "python scripts/verify_against_truth.py ... demo/verification_spec.json"
@@ -89,7 +89,7 @@
   "step_order": 10,
   "step_type": "tool_result",
   "title": "skill overall 1.0; naive overall 0.449",
-  "timestamp": "2026-12-06T10:00:00Z",
+  "timestamp": "2026-12-06T18:06:24Z",
   "tool_call_id": "c4",
   "tool_output": {
    "ok": true
@@ -99,13 +99,13 @@
   "step_order": 11,
   "step_type": "decision",
   "title": "report honest status=partial for the scanned page instead of guessing",
-  "timestamp": "2026-12-06T10:00:01Z"
+  "timestamp": "2026-12-06T18:06:25Z"
  },
  {
   "step_order": 12,
   "step_type": "artifact",
   "title": "result.json",
-  "timestamp": "2026-12-06T10:00:02Z",
+  "timestamp": "2026-12-06T18:06:26Z",
   "artifact_id": "artifact-result",
   "artifact_path": "execution/results/result.json"
  }

@@ -138,10 +138,16 @@ def clean_line_text(s: str) -> str:
 
 # --- de-hyphenation: measure- + ments -> measurements ----------------------- #
 _HYPHEN_END = re.compile(r"(\w)[\-\u2010\u2011]$")
+_CJK = re.compile(r"[\u3000-\u9fff\uff00-\uffef\uac00-\ud7af]")
 
 
 def join_lines(lines: Sequence[str]) -> str:
-    """Join physical lines of one paragraph, repairing end-of-line hyphenation."""
+    """Join physical lines of one paragraph.
+
+    Repairs end-of-line hyphenation (measure- | ments -> measurements) and, for
+    CJK text, joins without a space (Chinese/Japanese/Korean do not use word
+    spaces, so inserting one would corrupt the sentence).
+    """
     out = ""
     for raw in lines:
         cur = raw.strip()
@@ -151,14 +157,13 @@ def join_lines(lines: Sequence[str]) -> str:
             out = cur
             continue
         prev = out
-        joined_ok = False
         if _HYPHEN_END.search(prev) and cur[:1].islower():
-            # drop the hyphen and glue (measure- | ments -> measurements)
-            out = prev[:-1] + cur
-            joined_ok = True
-        if not joined_ok:
+            out = prev[:-1] + cur                      # de-hyphenate
+        elif _CJK.search(prev[-1:]) and _CJK.search(cur[:1]):
+            out = prev + cur                           # CJK: no space
+        else:
             out = prev + " " + cur
-    out = re.sub(r"\s+", " ", out).strip()
+    out = re.sub(r"[ \t]+", " ", out).strip()
     return out
 
 
@@ -640,9 +645,37 @@ def ocr_page(page: "fitz.Page", dpi: int = 300) -> Optional[str]:
 # --------------------------------------------------------------------------- #
 # Main parse
 # --------------------------------------------------------------------------- #
+def _failed(case_id: Optional[str], path: str, reason: str) -> Dict[str, Any]:
+    """Honest failure result: names the reason rather than returning empty text."""
+    return {
+        "case_id": case_id or os.path.basename(path),
+        "status": "failed",
+        "error": reason,
+        "document": None,
+        "evidence": {"scanned_pages": [], "headers_footers_removed": 0},
+        "uncertainties": [reason],
+        "warnings": [reason],
+        "provenance": {"parser": "sci_pdf_parser.py", "parser_version": PARSER_VERSION,
+                       "engine": f"PyMuPDF {fitz.VersionBind}"},
+    }
+
+
 def parse_pdf(path: str, use_ocr: bool = True, ocr_dpi: int = 300,
               case_id: Optional[str] = None) -> Dict[str, Any]:
-    doc = fitz.open(path)
+    if not os.path.isfile(path):
+        return _failed(case_id, path, f"file not found: {path}")
+    try:
+        doc = fitz.open(path)
+    except Exception as exc:
+        return _failed(case_id, path, f"cannot open PDF: {exc}")
+    if getattr(doc, "needs_pass", False):
+        try:
+            doc.close()
+        except Exception:
+            pass
+        return _failed(case_id, path,
+                       "PDF is password-protected/encrypted; decrypt first "
+                       "(e.g. qpdf --decrypt in.pdf out.pdf) before parsing.")
     warnings: List[str] = []
     uncertainties: List[str] = []
 
@@ -864,8 +897,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     result = parse_pdf(args.pdf, use_ocr=not args.no_ocr, ocr_dpi=args.dpi, case_id=args.case_id)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
+    doc = result.get("document") or {}
+    pages = doc.get("page_count", "?")
     sys.stderr.write(f"[sci_pdf_parser] status={result['status']} "
-                     f"pages={result['document']['page_count']} -> {out}\n")
+                     f"pages={pages} -> {out}\n")
+    if result.get("error"):
+        sys.stderr.write(f"[sci_pdf_parser] error: {result['error']}\n")
     return 0
 
 

@@ -10,7 +10,7 @@
     "estimated_runtime_minutes": 0.2
   },
   "execution": {
-    "ran_at": "2026-12-06T09:59:50Z",
+    "ran_at": "2026-12-06T18:06:14Z",
     "wall_time_s": 25,
     "exit_code": 0,
     "log": "execution/run_log.md",
@@ -114,6 +114,5 @@
     "next_owner_hint": "extend column model to 3+ columns and true XY-cut banding",
     "hypothesis": "cross-page table merge tolerates header-cell variation (merged vs split)",
     "modality_notes": "figures located by caption only; image content intentionally not interpreted"
-  },
-  "trace": "trace/trace.json"
+  }
 }

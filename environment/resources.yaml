@@ -36,9 +36,11 @@ bundled_files:
   - README.md
   - scripts/sci_pdf_parser.py
   - scripts/run_case.py
+  - scripts/locate.py
   - scripts/verify_against_truth.py
   - tests/make_demo_pdf.py
   - tests/baseline_naive.py
+  - examples/minimal-example.md
   - demo/verification_spec.json
   - demo/ground_truth.json
   - references/output_schema.md
@@ -48,6 +50,7 @@ bundled_files:
 entry_points:
   parse_one: "python scripts/sci_pdf_parser.py <pdf> -o <out.json>"
   run_case: "python scripts/run_case.py --case <case.json> --out <result.json>"
+  locate: "python scripts/locate.py <result.json> --question '<question>' [--json]"
 
 output_contract:
   file: result.json

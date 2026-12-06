@@ -40,7 +40,10 @@ SKILL.md                     Skill 本体（用途 / 触发 / 调用 / 输入输
 scripts/
   sci_pdf_parser.py          解析引擎（+ CLI）
   run_case.py                评测器入口：case.json -> result.json
+  locate.py                  证据定位：问题 -> 带页码/坐标的原文段落（问答与核验）
   verify_against_truth.py    用真值给结果打分（可核验）
+examples/
+  minimal-example.md         最小调用示例（输入 / 命令 / 示意输出，标注为示例）
 tests/
   make_demo_pdf.py           生成演示语料（覆盖所有难点）
   baseline_naive.py          朴素基线（get_text），用于量化增益

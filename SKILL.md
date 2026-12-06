@@ -75,6 +75,17 @@ python "$SKILL_ROOT/scripts/run_case.py" --pdf paper.pdf --out result.json --cas
 `input`, `document`, `file`, `artifact`, …), or by scanning the input tree — so a
 case bundle with an unexpected schema still works.
 
+**Answering a question / verifying a claim (with evidence):**
+
+```bash
+python "$SKILL_ROOT/scripts/locate.py" result.json --question "What gain did Alpha-1 reach?"
+python "$SKILL_ROOT/scripts/locate.py" result.json --keyword "cross-page table merge" --json
+```
+
+`locate.py` returns the best-matching passages **with page + bbox**, so an
+answer or a verification can cite the source. It never writes the answer itself —
+it grounds the agent's answer so nothing is invented.
+
 **Library:**
 
 ```python
@@ -168,6 +179,25 @@ Every element carries `page` + `bbox`. The result declares one of:
 | Reading a table as loose lines | `find_tables` + Markdown + cross-page merge (step 8) |
 | Silently returning "" for a scan | Explicit `needs_ocr` route + honest status (step 9) |
 
+## How this meets the four required problems
+
+| Requirement | How it is met | Where |
+|---|---|---|
+| **提得全** (complete) — body, captions, footnotes, references, no headers/footers | heading-split extraction; cross-page repeat removal for running header/footer; captions/footnotes/references classified and kept | steps 1–2, 7 |
+| **排得对** (ordered) — multi-column, cross-column, cross-page in printed order | gutter model + spanning/columnar split + banded left-to-right, top-to-bottom order | steps 3–5 |
+| **拆得清** (structured) — hierarchy, table cells, formulas & glyphs | section levels/numbers; `find_tables` rows/cols + cross-page merge; formula detection; glyph normalisation | steps 6–8 |
+| **核得回** (traceable) — every element back to page + region; unknowns stated | `page`+`bbox` on every element; `locate.py` for grounded answers; `status`/`uncertainties`/`warnings` | everywhere; step 10 |
+
+## Deliverables map
+
+| Evaluation dimension | What this package provides |
+|---|---|
+| 实际效果 (effectiveness) | the parser itself + `examples/minimal-example.md`; verified 1.000 vs naive 0.449 |
+| 使用增益 (usage gain) | `references/evaluation.md` — reproducible naive-vs-skill comparison, `tests/baseline_naive.py` |
+| 创新增益 (innovation) | cross-column order recovery, cross-page table merge with header normalisation, glyph fidelity, scanned-page route (documented as the *why*, not just the what) |
+| 可靠体验 (reliability) | graceful failures (missing/encrypted/no-text-layer), CJK-aware joining, `--no-ocr`, `references/troubleshooting.md` |
+| 生态贡献 (ecosystem) | `SKILL.md`, `README.md`, `environment/resources.yaml`, a generated demo corpus + ground truth + scorer, all reusable as a benchmark |
+
 ## Reference files
 
 - `references/output_schema.md` — every field, with types and meaning.
@@ -175,6 +205,9 @@ Every element carries `page` + `bbox`. The result declares one of:
   naive-vs-skill numbers (reproducible).
 - `references/troubleshooting.md` — encrypted PDFs, no text layer, garbled
   fonts, wrong column split, OCR install.
+- `examples/minimal-example.md` — the minimal call example (input, command,
+  illustrative output labelled as an example).
+- `scripts/locate.py` — evidence lookup for answering/verifying questions.
 
 ## Dependencies
 

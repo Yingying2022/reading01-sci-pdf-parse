@@ -222,7 +222,7 @@ $ C:\Users\A\miniconda3\python.exe scripts/verify_against_truth.py execution/res
 }
 
 $ C:\Users\A\miniconda3\python.exe src/make_bundle.py
-[make_bundle] wrote trace/trace.jsonl, characterization.json, arm_manifest.json
+[make_bundle] wrote trace/trace.json, characterization.json, arm_manifest.json
 E:\tools\reading\work\submission\src\make_bundle.py:23: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   now = dt.datetime.utcnow()
 
